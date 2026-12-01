@@ -30,12 +30,6 @@ collect_logs() {
     fi
 }
 
-# Validate inputs (injected by build.yaml)
-[[ "${SOURCE_REPO}" =~ ^https://github\.com/[a-zA-Z0-9_.\-]+/[a-zA-Z0-9_.\-]+\.git$ ]] \
-    || { echo "bad SOURCE_REPO: ${SOURCE_REPO}" >&2; exit 1; }
-[[ "${SOURCE_REF}" =~ ^[0-9a-f]{40}$ ]] \
-    || { echo "bad SOURCE_REF: ${SOURCE_REF}" >&2; exit 1; }
-
 echo "=== Machine specs ==="
 grep -c ^processor /proc/cpuinfo || true
 awk '/MemTotal/ {printf "%.0f GB\n", $2/1024/1024}' /proc/meminfo || true

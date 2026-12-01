@@ -29,8 +29,13 @@ discover:
   tests:
     - name: /build
       test: |
+        # Validate inputs before expanding them as root into the su command below.
+        [[ "${SOURCE_REPO}" =~ ^https://github\.com/[a-zA-Z0-9_.\-]+/[a-zA-Z0-9_.\-]+\.git$ ]] \
+            || { echo "bad SOURCE_REPO: ${SOURCE_REPO}" >&2; exit 1; }
+        [[ "${SOURCE_REF}" =~ ^[0-9a-f]{40}$ ]] \
+            || { echo "bad SOURCE_REF: ${SOURCE_REF}" >&2; exit 1; }
         if [[ -n "${TMT_TEST_DATA:-}" ]]; then
-            chmod 777 "${TMT_TEST_DATA}"
+            chown builder "${TMT_TEST_DATA}"
         fi
         su - builder -c "SOURCE_REPO=${SOURCE_REPO} SOURCE_REF=${SOURCE_REF} TMT_TEST_DATA=${TMT_TEST_DATA:-} bash $(pwd)/build.sh"
       path: /plans
