@@ -12,6 +12,7 @@ export ENVOY_STDLIB=libstdc++
 
 # Tell the upstream run_envoy_docker.sh script to use our builder image
 # (the same pinned image the Testing Farm CI uses, see plans/build.sh)
-export ENVOY_BUILD_IMAGE="$(cat openssl/builder-image)"
+ENVOY_BUILD_IMAGE="$(cat openssl/builder-image)"
+export ENVOY_BUILD_IMAGE
 # Hand off to the upstream run_envoy_docker.sh script
 exec ./ci/run_envoy_docker.sh "$@"
