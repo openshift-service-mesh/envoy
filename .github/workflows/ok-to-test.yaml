@@ -6,6 +6,8 @@ on:
     types: [labeled]
     branches:
       - release/v1.34
+      - release/v1.35
+      - release/v1.36
 
 jobs:
   handle-ok-to-test:
