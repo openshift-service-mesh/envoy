@@ -61,10 +61,8 @@ echo "=== Disk before build ==="
 df -h / /home /tmp 2>/dev/null | sort -u || true
 echo "========================="
 
-export ENVOY_BUILD_IMAGE="quay.io/jwendell/envoy-build-ubuntu:openssl-f4a881a1205e8e6db1a57162faf3df7aed88eae8"
-
 rc=0
-./ci/run_envoy_docker.sh "./ci/do_ci.sh gcc //test/... ${EXCLUDED_TESTS}" || rc=$?
+./openssl/run_envoy_docker.sh "./ci/do_ci.sh gcc //test/... ${EXCLUDED_TESTS}" || rc=$?
 
 echo "=== Disk after build ==="
 df -h / /home /tmp 2>/dev/null | sort -u || true
